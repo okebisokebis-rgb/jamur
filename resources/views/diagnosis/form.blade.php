@@ -26,24 +26,32 @@
 
                 <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($gejalas as $gejala)
-                        <div
-                            class="flex flex-col rounded-xl border border-green-200 bg-green-50 p-4 shadow-sm transition hover:bg-green-100">
-                            <label class="flex cursor-pointer items-start space-x-3">
-                                <input type="checkbox" name="gejala_ids[]" value="{{ $gejala->id }}"
-                                    class="mt-1 h-5 w-5 rounded border-green-300 text-green-600 focus:ring-green-500">
-                                <div class="flex flex-col">
-                                    <span class="font-bold text-gray-700">{{ $gejala->nama }}
-                                        <span class="text-sm font-light text-gray-800">
-    [{{ preg_replace('/[^0-9]/', '', $gejala->kode) }}]
-</span>
-                                    </span>
+                        <div class="rounded-xl border border-green-200 bg-green-50 p-4 shadow-sm transition hover:bg-green-100">
+    <label class="flex items-center justify-between cursor-pointer w-full">
 
-                                </div>
-                            </label>
+        <!-- Kode + Nama Gejala -->
+        <div class="flex-1 pr-4">
+            <span class="text-sm font-bold text-gray-800">
+                [{{ preg_replace('/[^0-9]/', '', $gejala->kode) }}]
+                <span class=" font-bold text-gray-700">
+                    {{ $gejala->nama }}
+                </span>
+            </span>
+        </div>
 
-                            <!-- Hidden CF User Selection (Default 0.8) -->
-                            <input type="hidden" name="cf_user[{{ $gejala->id }}]" value="0.8">
-                        </div>
+        <!-- Checkbox -->
+        <div class="flex-shrink-0">
+            <input
+                type="checkbox"
+                name="gejala_ids[]"
+                value="{{ $gejala->id }}"
+                class="h-5 w-5 rounded border-green-300 text-green-600 focus:ring-green-500">
+        </div>
+
+    </label>
+
+    <input type="hidden" name="cf_user[{{ $gejala->id }}]" value="0.8">
+</div>
                     @endforeach
                 </div>
 
