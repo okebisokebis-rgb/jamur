@@ -15,6 +15,7 @@ class GejalaSeeder extends Seeder
         $gejala = [
             ['kode' => 'G01', 'nama' => 'Jamur tiram terlihat membusuk', 'kategori' => 'Warna & Kondisi'],
             ['kode' => 'G02', 'nama' => 'Jamur tiram terlihat keriput', 'kategori' => 'Warna & Kondisi'],
+            ['kode' => 'G03', 'nama' => 'Jamur tiram terlihat berlendir', 'kategori' => 'Kondisi'],
             ['kode' => 'G04', 'nama' => 'Batang jamur tiram terlihat berlubang', 'kategori' => 'Kerusakan'],
             ['kode' => 'G05', 'nama' => 'Jamur tiram hanya tumbuh kecil', 'kategori' => 'Pertumbuhan'],
             ['kode' => 'G06', 'nama' => 'Pertumbuhan jamur tiram lambat', 'kategori' => 'Pertumbuhan'],
