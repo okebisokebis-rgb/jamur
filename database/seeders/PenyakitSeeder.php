@@ -24,6 +24,27 @@ class PenyakitSeeder extends Seeder
                     'Jaga kelembaban ruangan di bawah 90%',
                     'Tingkatkan ventilasi dan pencahayaan',
                     'Desinfeksi alat-alat pertanian dengan larutan klorin 5%',
+                    'Melakukan sterilisasi alat dan bahan baglog.',
+                    'Mengisolasi baglog yang terinfeksi.',
+                    'Mengaplikasikan fungisida sesuai dosis anjuran.',
+                    'Menjaga kelembaban kumbung di bawah 90%.',
+                    
+                ]),
+                'bahan' => json_encode([
+                   
+                    'Karbendazim 50 WP',
+                    'Benomil 50 WP',
+                    'Mankozeb 80 WP',
+                ]),
+                'alat' => json_encode([
+                    'Drum sterilisasi atau autoklaf',
+                    'Kompor',
+                    'Sprayer tangan',
+                    'Ember',
+                    'Gelas ukur',
+                    'Higrometer',
+                    'Masker',
+                    'Sarung tangan'
                 ]),
             ],
             [
@@ -37,6 +58,17 @@ class PenyakitSeeder extends Seeder
                     'Tingkatkan kebersihan lingkungan produksi',
                     'Sterilisasi media dengan autoclave maksimal',
                     'Hindari pencam dengan baglog lain',
+                ]),'bahan' => json_encode([
+                   'Karbendazim 50 WP',
+                   'Benomil 50 WP'
+                ]),
+                'alat' => json_encode([
+                    'Drum sterilisasi',
+                    'Sprayer',
+                    'Higrometer',
+                    'Termometer',
+                    'Masker',
+                    'Sarung tangan'
                 ]),
             ],
             [
@@ -50,6 +82,18 @@ class PenyakitSeeder extends Seeder
                     'Tingkatkan sirkulasi udara',
                     'Bersihkan ruangan dari sisa-sisa media lama',
                     'Gunakan kapur tohor untuk desinfeksi',
+                ]),'bahan' => json_encode([
+                   'Mankozeb 80 WP',
+                   'Benomil 50 WP',
+                   'Propineb 70 WP'
+                ]),
+                'alat' => json_encode([
+                    'Sprayer',
+                    'Alat sterilisasi',
+                    'Higrometer',
+                    'Kipas ventilasi',
+                    'Masker',
+                    'Sarung tangan'
                 ]),
             ],
             [
@@ -63,6 +107,18 @@ class PenyakitSeeder extends Seeder
                     'Kurangi kelembaban hingga 80%',
                     'Gunakan fungisida sistemik',
                     'Jaga kebersihan ekstrim di area produksi',
+                ]),'bahan' => json_encode([
+                   'Karbendazim 50 WP',
+                   'Klorotalonil 75 WP',
+                   'Mankozeb 80 WP'
+                ]),
+                'alat' => json_encode([
+                   'Sprayer',
+                   'Termometer',
+                   'Higrometer',
+                   'Alat sterilisasi',
+                   'Masker',
+                   'Sarung tangan'
                 ]),
             ],
             [
@@ -76,6 +132,18 @@ class PenyakitSeeder extends Seeder
                     'Tingkatkan ventilasi dan kurangi kelembaban',
                     'Semprot dengan antibiotik (streptomisin 500 ppm)',
                     'Sterilisasi alat panen dengan desinfektan',
+                ]),'bahan' => json_encode([
+                   'Kasugamisin 2%',
+                   'Streptomisin Sulfat',
+                   'Oksitetrasiklin'
+                ]),
+                'alat' => json_encode([
+                   'Sprayer',
+                   'Gunting panen',
+                   'Alkohol 70%',
+                   'Desinfektan',
+                   'Masker',
+                   'Sarung tangan'
                 ]),
             ],
             [
@@ -89,6 +157,17 @@ class PenyakitSeeder extends Seeder
                     'Jaga media agar tidak terlalu lembab',
                     'Gunakan fungisida contact',
                     'Lakukan sanitasi umum',
+                ]),'bahan' => json_encode([
+                   'Benomil 50 WP',
+                   'Karbendazim 50 WP'
+                ]),
+                'alat' => json_encode([
+                    'Drum sterilisasi',
+                    'Sprayer',
+                    'Termometer',
+                    'Higrometer',
+                    'Masker',
+                    'Sarung tangan'
                 ]),
             ],
             [
@@ -102,6 +181,16 @@ class PenyakitSeeder extends Seeder
                     'Inokulasi dengan bibit berkualitas tinggi',
                     'Jaga kebersihan media',
                     'Gunakan fungisida preventif',
+                ]),'bahan' => json_encode([
+                   'Benomil 50 WP'
+                ]),
+                'alat' => json_encode([
+                    'Drum sterilisasi',
+                    'Alat inokulasi',
+                    'Termometer',
+                    'Higrometer',
+                    'Masker',
+                    'Sarung tangan'
                 ]),
             ],
             [
@@ -115,6 +204,16 @@ class PenyakitSeeder extends Seeder
                     'Jangan tinggalkan pakan di sekitar areal budidaya',
                     'Lakukan pembersihan ruangan secara teratur',
                     'Gunakan kucing atau predator tikus lainnya',
+                ]),'bahan' => json_encode([
+                   'Brodifakum 0,005%',
+                   'Bromadiolon 0,005%'
+                ]),
+                'alat' => json_encode([
+                    'Perangkap tikus',
+                    'Kawat kasa',
+                    'Sapu',
+                    'Sekop',
+                    'Peralatan kebersihan'
                 ]),
             ],
             [
@@ -128,6 +227,17 @@ class PenyakitSeeder extends Seeder
                     'Jaga kebersihan dan segera buang sisa panen',
                     'Gunakan pembakar untuk menarik dan membunuh lalat',
                     'Pantau ruangan secara berkala',
+                ]),'bahan' => json_encode([
+                   'Pyrethrin (Pyrethrum)',
+                   'Deltametrin 25 EC'
+                ]),
+                'alat' => json_encode([
+                    'Sprayer tangan',
+                    'Yellow trap',
+                    'Lampu perangkap',
+                    'Kasa anti serangga',
+                    'Masker',
+                    'Sarung tangan'
                 ]),
             ],
             [
@@ -141,6 +251,17 @@ class PenyakitSeeder extends Seeder
                     'Jaga kelembaban pada level optimal 80-85%',
                     'Isolasi baglog yang terserang',
                     'Lakukan rotasi area budidaya',
+                ]),'bahan' => json_encode([
+                   'Abamektin 18 EC',
+                   'Propargit 57 EC'
+                ]),
+                'alat' => json_encode([
+                   'Sprayer tangan',
+                   'Yellow trap',
+                   'Higrometer',
+                   'Termometer',
+                   'Masker',
+                   'Sarung tangan'
                 ]),
             ],
         ];

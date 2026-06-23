@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Penyakit extends Model
 {
     protected $table = 'penyakit';
-    protected $fillable = ['kode', 'nama', 'tipe', 'deskripsi', 'solusi', 'image_url'];
+    protected $fillable = ['kode', 'nama', 'tipe', 'deskripsi', 'solusi', 'image_url','bahan','alat'];
     protected $casts = ['solusi' => 'json'];
 
     /**

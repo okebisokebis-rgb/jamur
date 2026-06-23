@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('tipe');  // Jamur, Bakteri, Hama Binatang, Hama Serangga
             $table->text('deskripsi');
             $table->json('solusi')->nullable();  // Array of solutions
+            $table->json('bahan')->nullable();  // Array of solutions
+            $table->json('alat')->nullable();  // Array of solutions
             $table->string('image_url')->nullable();
             $table->timestamps();
         });

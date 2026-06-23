@@ -191,6 +191,8 @@ class DiagnosisController extends Controller
                     'nama' => $history->penyakit->nama,
                     'deskripsi' => $history->penyakit->deskripsi,
                     'solusi' => $history->penyakit->solusi,
+                    'bahan' => $history->penyakit->bahan,
+                    'alat' => $history->penyakit->alat,
                 ] : null
             ];
         });

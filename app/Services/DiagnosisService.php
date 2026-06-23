@@ -64,6 +64,8 @@ class DiagnosisService
                 'confidence_level' => $cfPercentage,  // Alias untuk di-save ke database
                 'status' => $this->getConfidenceStatus($cfDetails['cf_value']),
                 'solusi' => $penyakit->solusi,
+                'bahan' => $penyakit->bahan,
+                'alat' => $penyakit->alat,
                 // Reasoning & Logic
                 'forward_chaining_matched' => true,
                 'decision_tree_paths' => array_values($relatedPaths),
