@@ -29,58 +29,44 @@ root: Diagnosis Jamur Tiram
 ## Flowchart Decision Tree
 
 ```mermaid
-flowchart TD
-    Root([Mulai Diagnosis]) --> Pilih{User memilih gejala}
-    Pilih --> FC[Forward Chaining: cocokkan dengan rule]
-
-    FC --> CekG11{G11 - Tubuh Buah Pucat?}
-    CekG11 -->|Ya| CekG18{G18 - Ada Lendir?}
-    CekG18 -->|Ya| P01[P01 - Trichoderma spp]
-    CekG18 -->|Tidak| CekG23_G11{G23 - Bau Menyengat?}
-    CekG23_G11 -->|Ya| P04[P04 - Penicilium spp]
-
-    FC --> CekG12{G12 - Umbi Membusuk?}
-    CekG12 -->|Ya| CekG06_12{G06 - Substrat Basah?}
-    CekG06_12 -->|Ya| P02[P02 - Neurospora spp]
-
-    FC --> CekG10{G10 - Kepala Susu Coklat?}
-    CekG10 -->|Ya| CekG06_10{G06 - Substrat Basah?}
-    CekG06_10 -->|Ya| P03[P03 - Mucor spp]
-
-    FC --> CekG01{G01 - Jamur Putih pada Kepala Susu?}
-    CekG01 -->|Ya| CekG10_01{G10 - Busuk Pangkal?}
-    CekG10_01 -->|Ya| P05[P05 - Pseudomonas tolaasii]
-    CekG01 -->|Tidak| CekG02{G02 - Berbau Asam?}
-    CekG02 -->|Ya| P09[P09 - Lalat]
-
-    FC --> CekG23_Bau{G23 - Bau Menyengat?}
-    CekG23_Bau -->|Ya| CekG09_23{G09 - Kepala Susu Berlendir?}
-    CekG09_23 -->|Ya| P06[P06 - Chaetomium spp]
-
-    FC --> CekG15{G15 - Kepala Susu Kerdil?}
-    CekG15 -->|Ya| CekG24_15{G24 - Warna Tidak Seragam?}
-    CekG24_15 -->|Ya| P07[P07 - Coprinus spp]
-
-    FC --> CekG09_8{G09 - Baglog Rusak?}
-    CekG09_8 -->|Ya| CekG20{G20 - Miselium Tidak Berkembang?}
-    CekG20 -->|Ya| P08[P08 - Tikus]
-
-    FC --> CekG05{G05 - Pertumbuhan Terganggu?}
-    CekG05 -->|Ya| CekG19{G19 - Kontaminan Terlihat?}
-    CekG19 -->|Ya| P10[P10 - Tunggu/Gurem]
-
-    P01 --> CF[Certainty Factor: hitung keyakinan]
-    P02 --> CF
-    P03 --> CF
-    P04 --> CF
-    P05 --> CF
-    P06 --> CF
-    P07 --> CF
-    P08 --> CF
-    P09 --> CF
-    P10 --> CF
-
-    CF --> Hasil([Tampilkan Hasil Diagnosis])
+flowchart TB
+    Akar(["Akar: Diagnosis Jamur Tiram"]) --> G11{"G11"}
+    G11 -- Y --> G18{"G18"}
+    G18 -- Y --> P01["P01 - Trichoderma spp"]
+    G18 -- T --> G23_1{"G23"}
+    G23_1 -- Y --> P04["P04 - Penicilium spp"]
+    G12{"G12"} -- Y --> G06_12{"G06"}
+    G06_12 -- Y --> P02["P02 - Neurospora spp"]
+    G06_12 -- T --> TD2a["Tidak Terdiagnosis"]
+    G10{"G10"} -- Y --> G06_10{"G06"}
+    G06_10 -- Y --> P03["P03 - Mucor spp"]
+    G06_10 -- T --> TD3a["Tidak Terdiagnosis"]
+    G01{"G01"} -- Y --> G10_01{"G10"}
+    G01 -- T --> G02{"G02"}
+    G02 -- Y --> P09["P09 - Lalat"]
+    G02 -- T --> TD4b["Tidak Terdiagnosis"]
+    G10_01 -- Y --> P05["P05 - Pseudomonas tolaasii"]
+    G23_2{"G23"} -- Y --> G09_23{"G09"}
+    G09_23 -- Y --> P06["P06 - Chaetomium spp"]
+    G15{"G15"} -- Y --> G24_15{"G24"}
+    G15 -- T --> TD6["Tidak Terdiagnosis"]
+    G24_15 -- Y --> P07["P07 - Coprinus spp"]
+    G24_15 -- T --> TD6a["Tidak Terdiagnosis"]
+    G09_2{"G09"} -- Y --> G20{"G20"}
+    G09_2 -- T --> TD7["Tidak Terdiagnosis"]
+    G20 -- Y --> P08["P08 - Tikus"]
+    G20 -- T --> TD7a["Tidak Terdiagnosis"]
+    G05{"G05"} -- Y --> G19{"G19"}
+    G05 -- T --> TD8["Tidak Terdiagnosis"]
+    G19 -- Y --> P10["P10 - Tunggu/Gurem"]
+    G19 -- T --> TD8a["Tidak Terdiagnosis"]
+    G11 -- T --> G12
+    G12 -- T --> G10
+    G23_1 -- T --> G01
+    G10 -- T --> G23_2
+    G10_01 -- T --> G15
+    G09_23 -- T --> G09_2
+    G23_2 -- T --> G05
 ```
 
 ## Mapping Leaf ke Penyakit
