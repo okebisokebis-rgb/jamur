@@ -292,10 +292,10 @@ class ForwardChainingService
     }
 
     /**
-     * Mencari penyakit berdasarkan gejala.
-     * Jika tidak ada rule yang cocok persis (100% gejala terpenuhi),
-     * kita fallback untuk mengambil semua penyakit yang memiliki SETIDAKNYA SATU gejala yang dipilih
-     * agar Certainty Factor bisa menghitung probabilitasnya.
+     * Mencari penyakit berdasarkan gejala menggunakan AND logic.
+     * Prioritas utama: exact match dengan rule (semua gejala rule harus terpenuhi).
+     * Fallback: penyakit yang memiliki setidaknya satu gejala yang dipilih
+     * (CF tetap menghitung keyakinan secara proporsional).
      * 
      * @param array $selectedGejalaIds Array ID gejala yang dipilih user
      * @return array Array of Penyakit models
@@ -304,11 +304,10 @@ class ForwardChainingService
     {
         $matchingPenyakitIds = [];
 
-        // 1. Coba cari yang MATCH PERSIS dengan Rule (Forward Chaining)
+        // Prioritas 1: Exact AND match dengan rule
         foreach ($this->rules as $rule) {
             $ruleGejalaIds = $rule['gejala_ids'] ?? [];
             
-            // Check if all gejala dalam rule cocok dengan selected gejala
             $match = true;
             foreach ($ruleGejalaIds as $gejalaId) {
                 if (!in_array($gejalaId, $selectedGejalaIds)) {
@@ -322,8 +321,8 @@ class ForwardChainingService
             }
         }
 
-        // 2. Jika tidak ada rule yang match persis, ambil semua penyakit yang berhubungan 
-        // dengan salah satu gejala yang diinput (agar CF bisa bekerja)
+        // Fallback: penyakit dengan gejala terkait (partial match)
+        // CF akan menangani perhitungan keyakinan secara proporsional
         if (empty($matchingPenyakitIds)) {
             $penyakitIds = [];
             foreach ($this->penyakitGejala as $pg) {

@@ -45,15 +45,30 @@
                 type="checkbox"
                 name="gejala_ids[]"
                 value="{{ $gejala->id }}"
+                onchange="toggleCfUser(this, {{ $gejala->id }})"
                 class="h-5 w-5 rounded border-green-300 text-green-600 focus:ring-green-500">
         </div>
 
     </label>
 
-    <input type="hidden" name="cf_user[{{ $gejala->id }}]" value="0.8">
+    <select name="cf_user[{{ $gejala->id }}]" id="cf_user_{{ $gejala->id }}"
+        class="mt-2 w-full rounded-lg border border-green-300 bg-white px-2 py-1 text-xs text-gray-700 focus:ring-green-500" disabled>
+        <option value="0">0 - Tidak Yakin</option>
+        <option value="0.4">0.4 - Kurang Yakin</option>
+        <option value="0.6">0.6 - Cukup Yakin</option>
+        <option value="0.8" selected>0.8 - Yakin</option>
+        <option value="1.0">1.0 - Sangat Yakin</option>
+    </select>
 </div>
                     @endforeach
                 </div>
+
+                <script>
+                    function toggleCfUser(checkbox, id) {
+                        const select = document.getElementById('cf_user_' + id);
+                        select.disabled = !checkbox.checked;
+                    }
+                </script>
 
                 <!-- Tombol Diagnosis -->
                 <div class="mt-10 text-center">

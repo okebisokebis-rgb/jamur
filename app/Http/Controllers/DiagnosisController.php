@@ -42,11 +42,6 @@ class DiagnosisController extends Controller
 
             $results = $this->diagnosisService->diagnose($selectedGejalaIds, $cfUserMap);
             
-            // Batasi cf_percentage maksimal 93% untuk semua hasil
-            foreach ($results as &$result) {
-                $result['cf_percentage'] = min($result['cf_percentage'], 93);
-            }
-            
             // Deduplikasi hasil berdasarkan penyakit ID (SEBELUM cek count)
             $uniqueResults = [];
             $seenPenyakitIds = [];
@@ -94,7 +89,7 @@ class DiagnosisController extends Controller
                     $diseaseDetails[] = [
                         'code' => $penyakit->kode,
                         'name' => $penyakit->nama,
-                        'percentage' => min($result['cf_percentage'], 93),
+                        'percentage' => $result['cf_percentage'],
                         'missing' => $missingGejalaDetails
                     ];
                 }
@@ -131,13 +126,10 @@ class DiagnosisController extends Controller
             // Jika hanya 1 penyakit, tampilkan hasil
             $bestResult = $results[0];
             
-            // Batasi cf_percentage maksimal 93%
-            $cfPercentageCapped = min($bestResult['cf_percentage'], 93);
-            
             $history = $this->diagnosisService->saveHistory(
                 $selectedGejalaIds,
                 $bestResult['penyakit']->id,
-                $cfPercentageCapped
+                $bestResult['cf_percentage']
             );
 
             return view('diagnosis.hasil', [

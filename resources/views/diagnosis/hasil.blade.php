@@ -65,7 +65,7 @@
                                     <span class="text-sm font-medium leading-tight text-white opacity-80">Tingkat
                                         Keyakinan:</span>
                                     <div class="text-4xl font-black leading-tight text-white">
-                                        {{ min($bestResult['cf_percentage'], 93) }}%</div>
+                                        {{ $bestResult['cf_percentage'] }}%</div>
                                 </div>
                             </div>
 
