@@ -41,12 +41,14 @@ class PenyakitGejalaSeeder extends Seeder
             // P04 - R4: G12 AND G23 AND G06
             ['penyakit_id' => 4, 'gejala_kode' => 'G12', 'cf_pakar' => 1.0],
             ['penyakit_id' => 4, 'gejala_kode' => 'G23', 'cf_pakar' => 0.8],
-            ['penyakit_id' => 4, 'gejala_kode' => 'G06', 'cf_pakar' => 0.6],
+            ['penyakit_id' => 4, 'gejala_kode' => 'G06', 'cf_pakar' => 0.8],
 
-            // P05 - R5: G01 AND G10 AND G14 AND G22
+            // P05 - R5: G01 AND G10 AND G14 AND G16 AND G17 AND G22
             ['penyakit_id' => 5, 'gejala_kode' => 'G01', 'cf_pakar' => 1.0],
             ['penyakit_id' => 5, 'gejala_kode' => 'G10', 'cf_pakar' => 0.8],
             ['penyakit_id' => 5, 'gejala_kode' => 'G14', 'cf_pakar' => 0.8],
+            ['penyakit_id' => 5, 'gejala_kode' => 'G16', 'cf_pakar' => 0.4],
+            ['penyakit_id' => 5, 'gejala_kode' => 'G17', 'cf_pakar' => 0.6],
             ['penyakit_id' => 5, 'gejala_kode' => 'G22', 'cf_pakar' => 0.8],
 
             // P06 - R6: G23 AND G06 AND G09
@@ -59,20 +61,20 @@ class PenyakitGejalaSeeder extends Seeder
             ['penyakit_id' => 7, 'gejala_kode' => 'G24', 'cf_pakar' => 0.8],
             ['penyakit_id' => 7, 'gejala_kode' => 'G20', 'cf_pakar' => 0.6],
 
-            // P08 - R8: G09 AND G24 AND G20
-            ['penyakit_id' => 8, 'gejala_kode' => 'G09', 'cf_pakar' => 1.0],
-            ['penyakit_id' => 8, 'gejala_kode' => 'G24', 'cf_pakar' => 0.8],
-            ['penyakit_id' => 8, 'gejala_kode' => 'G20', 'cf_pakar' => 0.6],
+            // P08 - R8: G09 AND G18 AND G06
+            ['penyakit_id' => 8, 'gejala_kode' => 'G09', 'cf_pakar' => 0.8],
+            ['penyakit_id' => 8, 'gejala_kode' => 'G18', 'cf_pakar' => 0.8],
+            ['penyakit_id' => 8, 'gejala_kode' => 'G06', 'cf_pakar' => 0.6],
 
             // P09 - R9: G01 AND G02 AND G25
-            ['penyakit_id' => 9, 'gejala_kode' => 'G01', 'cf_pakar' => 1.0],
-            ['penyakit_id' => 9, 'gejala_kode' => 'G02', 'cf_pakar' => 0.8],
+            ['penyakit_id' => 9, 'gejala_kode' => 'G01', 'cf_pakar' => 0.6],
+            ['penyakit_id' => 9, 'gejala_kode' => 'G02', 'cf_pakar' => 0.6],
             ['penyakit_id' => 9, 'gejala_kode' => 'G25', 'cf_pakar' => 0.8],
 
             // P10 - R10: G05 AND G19 AND G25
-            ['penyakit_id' => 10, 'gejala_kode' => 'G05', 'cf_pakar' => 1.0],
+            ['penyakit_id' => 10, 'gejala_kode' => 'G05', 'cf_pakar' => 0.8],
             ['penyakit_id' => 10, 'gejala_kode' => 'G19', 'cf_pakar' => 0.8],
-            ['penyakit_id' => 10, 'gejala_kode' => 'G25', 'cf_pakar' => 0.8],
+            ['penyakit_id' => 10, 'gejala_kode' => 'G25', 'cf_pakar' => 0.6],
         ];
 
         foreach ($penyakitGejala as $pg) {

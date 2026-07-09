@@ -169,10 +169,10 @@ $rules = [
     ['id' => 2,  'penyakit_id' => 2,  'kode' => 'R2', 'gejala_ids' => [12, 5, 6]],      // P02 - Neurospora
     ['id' => 3,  'penyakit_id' => 3,  'kode' => 'R3', 'gejala_ids' => [10, 5, 6]],      // P03 - Mucor
     ['id' => 4,  'penyakit_id' => 4,  'kode' => 'R4', 'gejala_ids' => [11, 22, 5]],     // P04 - Penicilium
-    ['id' => 5,  'penyakit_id' => 5,  'kode' => 'R5', 'gejala_ids' => [1, 9, 13, 21]],  // P05 - Pseudomonas
+    ['id' => 5,  'penyakit_id' => 5,  'kode' => 'R5', 'gejala_ids' => [1, 9, 13, 15, 16, 21]],  // P05 - Pseudomonas
     ['id' => 6,  'penyakit_id' => 6,  'kode' => 'R6', 'gejala_ids' => [22, 5, 8]],      // P06 - Chaetomium
     ['id' => 7,  'penyakit_id' => 7,  'kode' => 'R7', 'gejala_ids' => [14, 23, 19]],    // P07 - Coprinus
-    ['id' => 8,  'penyakit_id' => 8,  'kode' => 'R8', 'gejala_ids' => [8, 23, 19]],     // P08 - Tikus
+    ['id' => 8,  'penyakit_id' => 8,  'kode' => 'R8', 'gejala_ids' => [8, 17, 5]],     // P08 - Tikus
     ['id' => 9,  'penyakit_id' => 9,  'kode' => 'R9', 'gejala_ids' => [1, 2, 24]],      // P09 - Lalat
     ['id' => 10, 'penyakit_id' => 10, 'kode' => 'R10','gejala_ids' => [4, 18, 24]],     // P10 - Tunggu/Gurem
 ];
@@ -191,13 +191,13 @@ $rules = [
 | R1 | P01 | G12, G18, G06, G07 | G12(1.0), G18(0.8), G06(0.6), G07(0.8) |
 | R2 | P02 | G13, G06, G07 | G13(1.0), G06(0.6), G07(0.8) |
 | R3 | P03 | G11, G06, G07 | G11(1.0), G06(0.6), G07(0.8) |
-| R4 | P04 | G12, G23, G06 | G12(1.0), G23(0.8), G06(0.6) |
-| R5 | P05 | G01, G10, G14, G22 | G01(1.0), G10(0.8), G14(0.8), G22(0.8) |
+| R4 | P04 | G12, G23, G06 | G12(1.0), G23(0.8), G06(0.8) |
+| R5 | P05 | G01, G10, G14, G16, G17, G22 | G01(1.0), G10(0.8), G14(0.8), G16(0.4), G17(0.6), G22(0.8) |
 | R6 | P06 | G23, G06, G09 | G23(1.0), G06(0.6), G09(0.6) |
 | R7 | P07 | G15, G24, G20 | G15(1.0), G24(0.8), G20(0.6) |
-| R8 | P08 | G09, G24, G20 | G09(1.0), G24(0.8), G20(0.6) |
-| R9 | P09 | G01, G02, G25 | G01(1.0), G02(0.8), G25(0.8) |
-| R10 | P10 | G05, G19, G25 | G05(1.0), G19(0.8), G25(0.8) |
+| R8 | P08 | G09, G18, G06 | G09(0.8), G18(0.8), G06(0.6) |
+| R9 | P09 | G01, G02, G25 | G01(0.6), G02(0.6), G25(0.8) |
+| R10 | P10 | G05, G19, G25 | G05(0.8), G19(0.8), G25(0.6) |
 
 ---
 
@@ -219,7 +219,7 @@ root: Diagnosis Jamur Tiram
 │                                └── G02 (Berbau Asam)       → P09
 ├── G23 (Bau Menyengat) ─────────└── G09 (Berlendir)         → P06
 ├── G15 (Kepala Susu Kerdil) ────└── G24 (Warna Tidak Seragam) → P07
-├── G09 (Berlendir) ─────────────└── G20 (Miselium Tidak)    → P08
+├── G09 (Berlendir) ─────────────└── G18 (Kerusakan Tubuh Buah) → P08
 └── G05 (Pertumbuhan Terganggu) ─└── G19 (Kontaminan)        → P10
 ```
 

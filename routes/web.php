@@ -12,7 +12,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('layouts.home'); // ✅ file: resources/views/layouts/home.blade.php
+    $penyakits = App\Models\Penyakit::with(['gejala' => function ($query) {
+        $query->orderBy('kode');
+    }])->orderBy('kode')->get();
+    return view('layouts.home', compact('penyakits'));
 });
 
 /*
@@ -60,3 +63,5 @@ Route::get('/penyakit', function () {
 Route::get('/tentang', function () {
     return view('layouts.tentang'); // ✅ file: resources/views/layouts/tentang.blade.php
 });
+
+

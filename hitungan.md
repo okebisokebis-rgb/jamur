@@ -59,10 +59,10 @@
 | R2 | **Neurospora spp** (P02) | G13, G06, G07 |
 | R3 | **Mucor spp** (P03) | G11, G06, G07 |
 | R4 | **Penicilium spp** (P04) | G12, G23, G06 |
-| R5 | **Pseudomonas tolaasii** (P05) | G01, G10, G14, G22 |
+| R5 | **Pseudomonas tolaasii** (P05) | G01, G10, G14, G16, G17, G22 |
 | R6 | **Chaetomium spp** (P06) | G23, G06, G09 |
 | R7 | **Coprinus spp** (P07) | G15, G24, G20 |
-| R8 | **Tikus** (P08) | G09, G24, G20 |
+| R8 | **Tikus** (P08) | G09, G18, G06 |
 | R9 | **Lalat** (P09) | G01, G02, G25 |
 | R10 | **Tunggu/Gurem** (P10) | G05, G19, G25 |
 
@@ -177,7 +177,7 @@ $$CF_{\%} = 0.96256 \times 100 = 96.26\%$$
 |---------|--------|----------|---------|-----------|
 | 1 | G12 | 1.0 | 0.8 | $1.0 \times 0.8 = 0.80$ |
 | 2 | G23 | 0.8 | 0.6 | $0.8 \times 0.6 = 0.48$ |
-| 3 | G06 | 0.6 | 0.8 | $0.6 \times 0.8 = 0.48$ |
+| 3 | G06 | 0.8 | 0.8 | $0.8 \times 0.8 = 0.64$ |
 
 > **Catatan:** Untuk penyakit **Trichoderma spp** (P01) yang juga memiliki G12, perhitungan akan berbeda karena gejala yang cocok tidak sama.
 
@@ -187,11 +187,11 @@ $$CF_1 = 0.80$$
 
 $$CF_2 = 0.80 + 0.48 \times (1 - 0.80) = 0.896$$
 
-$$CF_3 = 0.896 + 0.48 \times (1 - 0.896) = 0.94592$$
+$$CF_3 = 0.896 + 0.64 \times (1 - 0.896) = 0.96256$$
 
-$$CF_{\%} = 0.94592 \times 100 = 94.59\%$$
+$$CF_{\%} = 0.96256 \times 100 = 96.26\%$$
 
-**Kesimpulan:** **Penicilium spp** (P04) dengan keyakinan **94.59%** — Sangat Yakin
+**Kesimpulan:** **Penicilium spp** (P04) dengan keyakinan **96.26%** — Sangat Yakin
 
 ### Contoh 5: Multipenyakit (CF User Berbeda)
 
@@ -217,16 +217,16 @@ $$CF_{\%} = 0.90208 \times 100 = 90.21\%$$
 
 **P09 — Lalat** (memiliki G01)
 
-$$\text{Hanya 1 gejala: } CF = 1.0 \times 0.6 = 0.60$$
+$$\text{Hanya 1 gejala: } CF = 0.6 \times 0.6 = 0.36$$
 
-$$CF_{\%} = 60\%$$
+$$CF_{\%} = 36\%$$
 
 **Hasil Akhir:**
 
 | Peringkat | Penyakit | Keyakinan | Status |
 |-----------|----------|-----------|--------|
 | 1 | **Pseudomonas tolaasii** (P05) | 90.21% | Sangat Yakin |
-| 2 | **Lalat** (P09) | 60% | Cukup Yakin |
+| 2 | **Lalat** (P09) | 36% | Tidak Yakin |
 
 ### Tabel Kategori Keyakinan
 

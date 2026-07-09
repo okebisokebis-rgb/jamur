@@ -93,8 +93,8 @@ class ForwardChainingService
                     'name' => 'Baglog Rusak',
                     'children' => [
                         [
-                            'symptom_id' => 20,
-                            'name' => 'Jamur Rontok',
+                            'symptom_id' => 18,
+                            'name' => 'Kerusakan Tubuh Buah',
                             'penyakit_ids' => [8]
                         ]
                     ]
@@ -176,6 +176,10 @@ class ForwardChainingService
         $matchingPenyakitIds = [];
 
         foreach ($rules as $penyakitId => $ruleGejalaIds) {
+            // Exact match: jumlah gejala harus sama dan semua gejala penyakit ada di pilihan user
+            if (count($ruleGejalaIds) !== count($selectedGejalaIds)) {
+                continue;
+            }
             $match = true;
             foreach ($ruleGejalaIds as $gejalaId) {
                 if (!in_array($gejalaId, $selectedGejalaIds)) {

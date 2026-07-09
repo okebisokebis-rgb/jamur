@@ -46,6 +46,48 @@
     </div>
 </section>
 
+<!-- Table Penyakit-Gejala -->
+<section class="bg-white py-16 border-t border-green-100">
+    <div class="container mx-auto px-6 md:px-10">
+        <h2 class="mb-2 text-center text-3xl font-bold text-gray-900">Relasi Penyakit & Gejala</h2>
+        <p class="mb-10 text-center text-gray-600">Daftar penyakit jamur tiram beserta gejala terkait dan bobot CF Pakar.</p>
+
+        <div class="mx-auto max-w-6xl overflow-x-auto rounded-2xl border border-green-100 shadow-lg">
+            <table class="w-full text-left text-sm">
+                <thead>
+                    <tr class="bg-green-600 text-white">
+                        <th class="px-4 py-3 font-semibold">Kode</th>
+                        <th class="px-4 py-3 font-semibold">Nama Penyakit</th>
+                        <th class="px-4 py-3 font-semibold">Gejala Terkait</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-green-100">
+                    @foreach ($penyakits as $penyakit)
+                        <tr class="transition hover:bg-green-50">
+                            <td class="px-4 py-3 font-mono font-bold text-green-700">{{ $penyakit->kode }}</td>
+                            <td class="px-4 py-3 font-semibold text-gray-800">{{ $penyakit->nama }}</td>
+                            <td class="px-4 py-3">
+                                @if ($penyakit->gejala->isNotEmpty())
+                                    <ul class="list-inside list-disc space-y-1">
+                                        @foreach ($penyakit->gejala as $gejala)
+                                            <li>
+                                                <span class="font-mono text-green-600">{{ $gejala->kode }}</span>
+                                                <span class="text-gray-700"> — {{ $gejala->nama }}</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @else
+                                    <span class="text-gray-400">—</span>
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
 <!-- Footer -->
 <footer class="text-center text-gray-600 py-6 border-t border-green-100 bg-green-50">
     &copy; 2025 <span class="text-green-700 font-semibold">Sistem Pakar Jamur Tiram</span> — Semua Hak Dilindungi tomihartanto.

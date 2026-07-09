@@ -242,7 +242,7 @@ class PenyakitSeeder extends Seeder
             ],
             [
                 'kode' => 'P10',
-                'nama' => 'Tunggu/Gurem (Hama Serangga - Acari)',
+                'nama' => 'Tunggu(Gurem)',
                 'tipe' => 'Hama Serangga',
                 'deskripsi' => 'Tunggu (akarid) menyerang miselium dan tunas jamur tiram. Menyebabkan jamur tumbuh kecil-kecil.',
                 'solusi' => json_encode([

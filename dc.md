@@ -21,7 +21,7 @@ root: Diagnosis Jamur Tiram
 │
 ├── G15 (Kepala Susu Kerdil) ────└── G24 (Warna Tidak Seragam) → P07 (Coprinus spp)
 │
-├── G09 (Berlendir) ─────────────└── G20 (Miselium Tidak)    → P08 (Tikus)
+├── G09 (Berlendir) ─────────────└── G18 (Kerusakan Tubuh Buah) → P08 (Tikus)
 │
 └── G05 (Pertumbuhan Terganggu) ─└── G19 (Kontaminan)        → P10 (Tunggu/Gurem)
 ```
@@ -52,10 +52,10 @@ flowchart TB
     G15 -- T --> TD6["Tidak Terdiagnosis"]
     G24_15 -- Y --> P07["P07 - Coprinus spp"]
     G24_15 -- T --> TD6a["Tidak Terdiagnosis"]
-    G09_2{"G09"} -- Y --> G20{"G20"}
+    G09_2{"G09"} -- Y --> G18{"G18"}
     G09_2 -- T --> TD7["Tidak Terdiagnosis"]
-    G20 -- Y --> P08["P08 - Tikus"]
-    G20 -- T --> TD7a["Tidak Terdiagnosis"]
+    G18 -- Y --> P08["P08 - Tikus"]
+    G18 -- T --> TD7a["Tidak Terdiagnosis"]
     G05{"G05"} -- Y --> G19{"G19"}
     G05 -- T --> TD8["Tidak Terdiagnosis"]
     G19 -- Y --> P10["P10 - Tunggu/Gurem"]
@@ -81,7 +81,7 @@ flowchart TB
 | Branch 4b | G01 | G02 | R9 | P09 — Lalat |
 | Branch 5 | G23 | G09 | R6 | P06 — Chaetomium spp |
 | Branch 6 | G15 | G24 | R7 | P07 — Coprinus spp |
-| Branch 7 | G09 | G20 | R8 | P08 — Tikus |
+| Branch 7 | G09 | G18 | R8 | P08 — Tikus |
 | Branch 8 | G05 | G19 | R10 | P10 — Tunggu/Gurem |
 
 ## Primary Symptoms
